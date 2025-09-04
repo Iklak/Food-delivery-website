@@ -1,0 +1,88 @@
+.sidebar {
+  width: 18%;
+  min-height: 100vh;
+  border: 1.5px solid #a9a9a9;
+  border-top: none;
+  font-size: max(1vw, 10px);
+}
+.sidebar-options {
+  padding-top: 50px;
+  padding-left: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sidebar-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #a9a9a9;
+  border-right: 0;
+  padding: 8px 10px;
+  border-radius: 3px 0px 0px 3px;
+  cursor: pointer;
+}
+
+/* Default styles already set above */
+
+/* For tablets (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+  .sidebar {
+    width: 25%; /* Sidebar takes more width */
+    font-size: max(1.2vw, 12px);
+  }
+
+  .sidebar-options {
+    padding-left: 10%; /* reduce left padding */
+    gap: 15px;
+  }
+
+  .sidebar-option {
+    padding: 6px 8px;
+    gap: 10px;
+  }
+}
+
+.sidebar-option.active {
+  background-color: #fff0ed;
+  border-color: tomato;
+}
+
+/* For mobile (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    position: fixed; /* stick on side */
+    left: -100%; /* hidden by default */
+    top: 0;
+    width: 60%; /* take half screen */
+    background: #fff;
+    transition: 0.3s ease;
+    z-index: 999;
+  }
+
+  .sidebar.active {
+    left: 0; /* show when active */
+  }
+
+  .sidebar-options {
+    padding-left: 5%;
+    gap: 12px;
+  }
+
+  .sidebar-option {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* For very small devices (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  .sidebar {
+    width: 80%; /* more width on very small screens */
+  }
+
+  .sidebar-option {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
